@@ -64,9 +64,7 @@ def _is_missing_label(val: Any) -> bool:
         return True
     if isinstance(val, float) and np.isnan(val):
         return True
-    if isinstance(val, str) and val.strip() in {"", "nan", "NaN", "None", "null", "NULL"}:
-        return True
-    return False
+    return bool(isinstance(val, str) and val.strip() in {"", "nan", "NaN", "None", "null", "NULL"})
 
 
 def _compute_array_fingerprint(features: np.ndarray) -> str:

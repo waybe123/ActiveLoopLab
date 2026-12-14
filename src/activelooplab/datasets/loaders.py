@@ -184,10 +184,7 @@ def load_image_directory(
                 converted = img.convert("L" if grayscale else "RGB")
                 resized = converted.resize((image_size[1], image_size[0]))
                 arr = np.asarray(resized, dtype=np.float32) / 255.0
-                if grayscale:
-                    arr = arr[np.newaxis, :, :]
-                else:
-                    arr = np.transpose(arr, (2, 0, 1))
+                arr = arr[np.newaxis, :, :] if grayscale else np.transpose(arr, (2, 0, 1))
             images.append(arr)
             labels.append(None if cdir.name == unlabeled_folder else cdir.name)
             sample_ids.append(f"img_{idx:06d}_{fp.stem}")
