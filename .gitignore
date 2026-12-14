@@ -17,7 +17,7 @@ htmlcov/
 *.sqlite
 *.sqlite3
 data/
-datasets/
+/datasets/
 *.tar.gz
 *.zip
 benchmarks/runs/
