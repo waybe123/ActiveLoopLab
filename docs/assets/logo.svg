@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="ActiveLoopLab Logo">
+  <defs>
+    <linearGradient id="alGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="14" width="82" height="82" rx="18" fill="url(#alGrad)"/>
+  <circle cx="49" cy="55" r="24" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="115 36" stroke-linecap="round"/>
+  <polygon points="69,36 78,47 62,48" fill="#fbbf24"/>
+  <circle cx="49" cy="55" r="7" fill="#ffffff"/>
+  <circle cx="35" cy="43" r="3.5" fill="#93c5fd"/>
+  <circle cx="61" cy="68" r="3.5" fill="#fde68a"/>
+  <text x="108" y="54" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">ActiveLoop<tspan fill="#2563eb">Lab</tspan></text>
+  <text x="110" y="79" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Label-Efficient Active Learning &amp; Uncertainty Framework</text>
+</svg>

@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "activelooplab"
+version = "1.0.0"
+description = "A label-efficient active learning framework featuring uncertainty sampling, Bayesian acquisition, committee disagreement, Core-Set selection, iterative model training, and reproducible annotation budget benchmarks."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "waybe123" }
+]
+keywords = [
+    "active-learning",
+    "machine-learning",
+    "data-centric-ai",
+    "uncertainty-sampling",
+    "bald",
+    "coreset",
+    "query-by-committee",
+    "badge",
+    "label-efficiency"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "psutil>=5.9.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+torch = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.4.0",
+    "build>=1.0.0",
+]
+all = [
+    "activelooplab[torch,dev]",
+]
+
+[project.scripts]
+activelooplab = "activelooplab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/waybe123/ActiveLoopLab"
+Repository = "https://github.com/waybe123/ActiveLoopLab"
+Issues = "https://github.com/waybe123/ActiveLoopLab/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["activelooplab"]
+branch = false
+omit = ["*/__pycache__/*"]

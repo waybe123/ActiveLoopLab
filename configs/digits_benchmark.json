@@ -1,0 +1,19 @@
+{
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategies": [
+    "random",
+    "least_confidence",
+    "margin",
+    "entropy",
+    "coreset",
+    "qbc",
+    "bald",
+    "diversity",
+    "badge"
+  ],
+  "initial_budget": 40,
+  "acquisition_batch_size": 30,
+  "total_budget": 340,
+  "seeds": [42, 123, 777]
+}

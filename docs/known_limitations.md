@@ -1,0 +1,9 @@
+# Known Limitations & Scope Notes
+
+1. **Predicted Probabilities Are Not Guaranteed Calibration**: Softmax outputs from neural networks or margin-based classifiers can be overconfident on out-of-distribution or boundary inputs. ActiveLoopLab provides `TemperatureScaler` (fitted strictly on validation data) and ECE/Brier/NLL/Error-AUROC diagnostics to measure and mitigate miscalibration.
+2. **MC Dropout Uncertainty Is Not True Posterior Probability**: Monte Carlo Dropout approximates Bayesian inference via stochastic dropout masks; it captures epistemic disagreement across masks rather than exact misclassification probability.
+3. **Active Learning Does Not Universally Beat Random Sampling**: In very small initial-seed regimes, bootstrap `QueryByCommittee` or early neural `BALDSampling` can underperform uniform `RandomSampling` (as observed in our honest Digits Linear-QBC and early MNIST SmallCNN-BALD runs).
+4. **Diversity & Outlier Penalty Trade-offs**: Aggressive diversity weighting or k-NN outlier penalization can reduce near-duplicate waste, but also risks suppressing rare, valid minority examples on imbalanced datasets.
+5. **BADGE Exactness vs. Approximation**: For `TorchAdapter` and linear `SklearnAdapter` models, BADGE computes exact penultimate-layer cross-entropy gradient outer products using pseudo-labels. Tree ensembles (`random_forest`, `gradient_boosting`) do not expose differentiable last-layer linear weights and raise `ModelCapabilityError` if passed to `BADGESampling`.
+6. **Human Annotation vs. Simulation**: In production labeling workflows (`AnnotationManager`), ActiveLoopLab exports CSV/JSON templates and waits for human labels—it never synthesizes ground-truth labels automatically.
+7. **Hardware Scaling Scope**: The 50,000-sample scaling benchmark was measured on CPU tabular features (`sklearn_cpu`), while PyTorch CPU vs. CUDA scaling was measured up to 10,000 samples within the 6 GB laptop VRAM budget.
